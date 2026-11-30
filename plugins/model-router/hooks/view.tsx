@@ -54,9 +54,6 @@ export type PanelOpts = {
   cols: number
   /** rows the pane body can show */
   bodyRows: number
-  onToggle: () => void
-  onTokens: () => void
-  onHistory: () => void
 }
 
 type Style = { color?: string; bold?: boolean; dimColor?: boolean; inverse?: boolean }
@@ -274,7 +271,7 @@ const sessionSvg = (W: number, b: ModelRouterBucket, name: string, total: string
 }
 
 export function renderPanel(els: Els, d: PanelData, o: PanelOpts): El {
-  const { Box, Text, Button } = els
+  const { Box, Text } = els
   const Svg = o.surface === 'desktop' && 'Svg' in els ? els.Svg : null
   const ic = icons(o.surface)
   const { cols } = o
@@ -677,15 +674,6 @@ export function renderPanel(els: Els, d: PanelData, o: PanelOpts): El {
       {compact ? cp.nodes : placed.nodes}
       {hasMore && line('more', [[moreText, DIM]])}
       <Box key="foot" flexDirection={isNarrow && !compact ? 'column' : 'row'} gap={1}>
-        <Button key="toggle" hotkey="p" onPress={o.onToggle}>
-          {compact ? (on ? 'p Pausar' : 'p Activar') : on ? 'p Pausar enrutado' : 'p Activar enrutado'}
-        </Button>
-        <Button key="tokens" hotkey="t" onPress={o.onTokens}>
-          t Tokens
-        </Button>
-        <Button key="history" hotkey="h" onPress={o.onHistory}>
-          h Historial
-        </Button>
         {!compact && (
           <Text dimColor wrap="truncate-end">
             Detalle de consumo: /quota

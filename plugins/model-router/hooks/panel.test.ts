@@ -303,7 +303,7 @@ test('terminal surface draws no emoji and no SVG', async ($, on) => {
   expect(JSON.stringify(await ui.drawn())).not.toContain('<svg')
 })
 
-test('pause button flips the router state in the header and the status line', async ($, on) => {
+test('pause command flips the router state in the header and the status line', async ($, on) => {
   world(on, { limits: LIMITS_OK })
   const statuses: unknown[] = []
   on('ui.status', (_$, e) => {
@@ -313,10 +313,9 @@ test('pause button flips the router state in the header and the status line', as
   await begin($)
   const ui = await $.ui.mount(pane())
   expect(await textOfPane(ui)).toContain('Router ● Activo')
-  await ui.press({ key: 'toggle' })
+  await $.command.run({ command: 'model-router', args: 'off' } as never)
   const text = await textOfPane(ui)
   expect(text).toContain('Router ○ Pausado')
-  expect(text).toContain('p Activar enrutado')
   expect(statuses[statuses.length - 1]).toBe('Router ○ pausado · 5h 34%')
 })
 

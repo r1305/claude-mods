@@ -502,9 +502,6 @@ export const register: Register = on => {
     ])
     const rows = e.viewport?.rows ?? 30
     const scroll = e.props.scroll as { bodyRows?: number } | undefined
-    const refresh = () => {
-      $.ui.invalidate('ui.render')
-    }
     return renderPanel(
       els,
       {
@@ -523,18 +520,6 @@ export const register: Register = on => {
         surface: e.surface,
         cols: Math.max(24, e.props.bodyColumns),
         bodyRows: scroll?.bodyRows ?? Math.max(8, rows - 6),
-        onToggle: () => {
-          void update($, isEnabled, v => !v)
-            .then(() => refreshStatus($))
-            .then(refresh)
-            .catch(() => {})
-        },
-        onTokens: () => {
-          void $.ui.open({ id: TOKENS_PANE, title: TOKENS_TITLE }).catch(() => {})
-        },
-        onHistory: () => {
-          void $.ui.open({ id: HISTORY_PANE, title: HISTORY_TITLE }).catch(() => {})
-        },
       },
     )
   }).catch(($, e, next) => next(e))
