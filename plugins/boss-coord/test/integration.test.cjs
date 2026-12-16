@@ -64,6 +64,16 @@ test('toda escritura queda dentro de <raiz>/.boss-coord; nada en HOME ni fuera d
   } finally { t.clean(); }
 });
 
+test('post-edit: ruta bajo ~/.claude no avisa; fuera de la raiz y de ~/.claude si', () => {
+  const t = tmpRoot();
+  try {
+    const edit = (file) => hook(t, 'post-edit', { tool_name: 'Write', tool_input: { file_path: file, content: 'x' } }).stdout;
+    assert.equal(edit(path.join(t.home, '.claude', 'project-maps', 'p.md')), '');
+    assert.ok(JSON.parse(edit(path.join(t.home, 'otro', 'p.md'))).hookSpecificOutput.additionalContext.includes('fuera de la raiz'));
+    assert.ok(JSON.parse(edit(path.join(t.home, '.claude-otra', 'x.md'))).hookSpecificOutput.additionalContext.includes('fuera de la raiz'));
+  } finally { t.clean(); }
+});
+
 test('pre-bash: bucle 3 aviso, 5 bloqueo', () => {
   const t = tmpRoot();
   try {

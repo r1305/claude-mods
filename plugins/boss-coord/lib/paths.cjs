@@ -104,4 +104,6 @@ function ensureDataDir(root, sub) {
   return dir;
 }
 
-module.exports = { DATA_DIR, projectRoot, findProjectRoot, isForbiddenRoot, resolveInside, within, dataDir, ensureDataDir };
+function inClaudeHome(file, base) { return within(path.join(os.homedir(), '.claude'), path.resolve(base, file)); }
+
+module.exports = { inClaudeHome, DATA_DIR, projectRoot, findProjectRoot, isForbiddenRoot, resolveInside, within, dataDir, ensureDataDir };

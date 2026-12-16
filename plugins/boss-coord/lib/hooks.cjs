@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { projectRoot, dataDir, resolveInside } = require('./paths.cjs');
+const { projectRoot, dataDir, resolveInside, inClaudeHome } = require('./paths.cjs');
 const { JsonStore } = require('./store.cjs');
 const { evaluateCommand } = require('./risk.cjs');
 const { detectSensitive, callSignature, recordCall } = require('./security.cjs');
@@ -85,7 +85,7 @@ function postEdit(input) {
   const notes = [];
   if (typeof file === 'string' && file) {
     let ok = false;
-    if (c.root) { try { resolveInside(c.root, file); ok = true; } catch (e) { notes.push(`ruta fuera de la raiz o no valida: ${e.message}`); } }
+    if (c.root) { try { resolveInside(c.root, file); ok = true; } catch (e) { if (!inClaudeHome(file, c.base)) notes.push(`ruta fuera de la raiz o no valida: ${e.message}`); } }
     if (ok && c.enabled) {
       try { touchSession(c.root, input.session_id, (s) => { const rel = path.relative(c.root, path.resolve(c.root, file)); s.edits = [...new Set([...s.edits, rel])].slice(-200); }); } catch { /* sin estado */ }
     }
