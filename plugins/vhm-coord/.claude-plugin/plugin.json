@@ -1,0 +1,10 @@
+{
+  "name": "vhm-coord",
+  "version": "0.1.0",
+  "description": "Coordinacion local para Claude Code: hooks de enrutado, pre-bash por tokens y post-edit, memoria SQLite, tareas, agentes, claims con TTL, seguridad y servidor MCP stdio. Sin red, sin telemetria, sin tocar ~/.claude.",
+  "author": {
+    "name": "r1305"
+  },
+  "repository": "https://github.com/r1305/claude-mods",
+  "license": "MIT"
+}

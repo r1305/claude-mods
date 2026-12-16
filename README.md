@@ -6,6 +6,7 @@ Dos mods (plugins) para [Claude Code](https://claude.com/claude-code), instalabl
 |-----|----------|
 | `model-router` | Elige el modelo (haiku/sonnet/opus) para los subagentes genéricos (`general-purpose`, `Explore`) que no traen modelo propio, para ahorrar tokens. Muestra un panel en vivo con las tareas, los límites de tu plan y el consumo de tokens por día y por sesión. |
 | `session-link` | Comunica sesiones paralelas de Claude Code: panel de sesiones activas, mensajes entre ellas y una pizarra compartida para publicar contratos, esquemas o decisiones. |
+| `vhm-coord` | Coordinacion local sin red: hooks `route`/`pre-bash`/`post-edit`, memoria SQLite, tareas, agentes, claims con TTL, escaneres de seguridad y servidor MCP stdio. Ver `plugins/vhm-coord/README.md`. |
 
 ## Qué hace cada mod
 

@@ -1,7 +1,9 @@
 {
   "name": "claude-mods",
-  "owner": { "name": "r1305" },
-  "description": "Mods para Claude Code: enrutado de modelos con dashboard y comunicación entre sesiones.",
+  "owner": {
+    "name": "r1305"
+  },
+  "description": "Mods para Claude Code: enrutado de modelos, comunicacion entre sesiones, vista limpia y coordinacion local.",
   "plugins": [
     {
       "name": "model-router",
@@ -22,6 +24,11 @@
       "name": "session-band",
       "source": "./plugins/session-band",
       "description": "Banda sobre el prompt: turno, velocidad, coste, cuenta atrás de la caché y contexto (plugin de terceros, johnnyvizz, v0.2.0)."
+    },
+    {
+      "name": "vhm-coord",
+      "source": "./plugins/vhm-coord",
+      "description": "Coordinacion local: hooks route/pre-bash/post-edit, memoria SQLite, tareas, agentes, claims con TTL, seguridad y servidor MCP stdio. Sin red ni telemetria."
     }
   ]
 }

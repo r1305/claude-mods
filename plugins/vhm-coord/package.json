@@ -1,0 +1,13 @@
+{
+  "name": "vhm-coord",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mod vhm-coord (sin dependencias)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.cjs\""
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vhm-coord": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bin/vhm-coord.cjs",
+        "mcp"
+      ]
+    }
+  }
+}
