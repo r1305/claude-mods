@@ -3,7 +3,7 @@
     "boss-coord": {
       "command": "node",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/bin/boss-coord.cjs",
+        "${CLAUDE_PLUGIN_ROOT}/cli/boss-coord.cjs",
         "mcp"
       ]
     }

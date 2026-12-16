@@ -6,7 +6,7 @@ const path = require('node:path');
 const { spawnSync, spawn } = require('node:child_process');
 const { tmpRoot, snapshot } = require('./helpers.cjs');
 
-const BIN = path.join(__dirname, '..', 'bin', 'boss-coord.cjs');
+const BIN = path.join(__dirname, '..', 'cli', 'boss-coord.cjs');
 
 function envFor(t) {
   return { ...process.env, HOME: t.home, USERPROFILE: t.home, HOMEPATH: t.home, CLAUDE_PROJECT_DIR: '' };
