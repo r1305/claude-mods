@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "vhm-coord": {
+    "boss-coord": {
       "command": "node",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/bin/vhm-coord.cjs",
+        "${CLAUDE_PLUGIN_ROOT}/bin/boss-coord.cjs",
         "mcp"
       ]
     }

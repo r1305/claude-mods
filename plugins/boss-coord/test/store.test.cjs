@@ -17,7 +17,7 @@ test('lock + escritura atomica: 4 procesos x 25 incrementos no pierden actualiza
     const procs = [0, 1, 2, 3].map(() => spawnSync(process.execPath, ['-e', code], { encoding: 'utf8' }));
     for (const p of procs) assert.equal(p.status, 0, p.stderr);
     assert.equal(new JsonStore(t.root).read('counter').n, 100);
-    const left = fs.readdirSync(path.join(t.root, '.vhm-coord')).filter((f) => f.endsWith('.tmp') || f.endsWith('.lock'));
+    const left = fs.readdirSync(path.join(t.root, '.boss-coord')).filter((f) => f.endsWith('.tmp') || f.endsWith('.lock'));
     assert.deepEqual(left, []);
   } finally { t.clean(); }
 });
@@ -27,7 +27,7 @@ test('espera de lock: falla tras el plazo si otro lo retiene', () => {
   try {
     const s = new JsonStore(t.root, { waitMs: 300 });
     s.update('x', (d) => { d.a = 1; });
-    const lp = path.join(t.root, '.vhm-coord', 'x.json.lock');
+    const lp = path.join(t.root, '.boss-coord', 'x.json.lock');
     const tok = acquireLock(lp);
     const t0 = Date.now();
     assert.throws(() => s.update('x', (d) => { d.a = 2; }), /lock timeout/);
@@ -53,7 +53,7 @@ test('JSON corrupto se copia aparte y no se pierde', () => {
   try {
     const s = new JsonStore(t.root);
     s.update('c', (d) => { d.a = 1; });
-    const f = path.join(t.root, '.vhm-coord', 'c.json');
+    const f = path.join(t.root, '.boss-coord', 'c.json');
     fs.writeFileSync(f, '{roto');
     assert.deepEqual({ ...s.read('c') }, {});
     const copies = fs.readdirSync(path.dirname(f)).filter((n) => n.startsWith('c.json.corrupt-'));
@@ -74,7 +74,7 @@ test('mapas sin prototipo y rechazo de __proto__/constructor/prototype', () => {
     assert.throws(() => v.assertSafeKeys({ prototype: 1 }), /prohibida/);
     assert.throws(() => v.validId('__proto__'));
     assert.throws(() => v.validId('constructor'));
-    fs.writeFileSync(path.join(t.root, '.vhm-coord', 'p.json'), '{"a":{"__proto__":{"polluted":true}}}');
+    fs.writeFileSync(path.join(t.root, '.boss-coord', 'p.json'), '{"a":{"__proto__":{"polluted":true}}}');
     s.read('p');
     assert.equal({}.polluted, undefined);
   } finally { t.clean(); }
@@ -98,7 +98,7 @@ test('permisos 0600/0700 (solo POSIX)', { skip: process.platform === 'win32' }, 
   const t = tmpRoot();
   try {
     new JsonStore(t.root).update('m', (d) => { d.a = 1; });
-    assert.equal(fs.statSync(path.join(t.root, '.vhm-coord', 'm.json')).mode & 0o777, 0o600);
-    assert.equal(fs.statSync(path.join(t.root, '.vhm-coord')).mode & 0o777, 0o700);
+    assert.equal(fs.statSync(path.join(t.root, '.boss-coord', 'm.json')).mode & 0o777, 0o600);
+    assert.equal(fs.statSync(path.join(t.root, '.boss-coord')).mode & 0o777, 0o700);
   } finally { t.clean(); }
 });

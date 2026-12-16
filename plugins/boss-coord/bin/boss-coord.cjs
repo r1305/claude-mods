@@ -25,7 +25,7 @@ async function main() {
   if (cmd === 'init') {
     const { makeCtx } = require('../lib/mcp.cjs');
     const c = makeCtx(rest[0]);
-    out({ root: c.root, dataDir: path.join(c.root, '.vhm-coord') });
+    out({ root: c.root, dataDir: path.join(c.root, '.boss-coord') });
     return;
   }
   if (cmd === 'call') {
@@ -49,7 +49,7 @@ async function main() {
     out(res);
     return;
   }
-  out('vhm-coord <hook|mcp|init|call|embed-install|scan-settings>\nhooks: ' + HOOKS.join(', '));
+  out('boss-coord <hook|mcp|init|call|embed-install|scan-settings>\nhooks: ' + HOOKS.join(', '));
 }
 
-main().catch((e) => { process.stderr.write(`vhm-coord: ${e.message}\n`); process.exitCode = 1; });
+main().catch((e) => { process.stderr.write(`boss-coord: ${e.message}\n`); process.exitCode = 1; });

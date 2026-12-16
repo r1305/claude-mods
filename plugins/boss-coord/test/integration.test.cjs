@@ -6,7 +6,7 @@ const path = require('node:path');
 const { spawnSync, spawn } = require('node:child_process');
 const { tmpRoot, snapshot } = require('./helpers.cjs');
 
-const BIN = path.join(__dirname, '..', 'bin', 'vhm-coord.cjs');
+const BIN = path.join(__dirname, '..', 'bin', 'boss-coord.cjs');
 
 function envFor(t) {
   return { ...process.env, HOME: t.home, USERPROFILE: t.home, HOMEPATH: t.home, CLAUDE_PROJECT_DIR: '' };
@@ -37,7 +37,7 @@ test('hooks: salida 0 salvo pre-bash (2); sin estado hasta que el proyecto se in
   } finally { t.clean(); }
 });
 
-test('toda escritura queda dentro de <raiz>/.vhm-coord; nada en HOME ni fuera de la raiz', () => {
+test('toda escritura queda dentro de <raiz>/.boss-coord; nada en HOME ni fuera de la raiz', () => {
   const t = tmpRoot();
   try {
     assert.equal(call(t, 'swarm_init', { maxAgents: 3 }).status, 0);
@@ -53,10 +53,10 @@ test('toda escritura queda dentro de <raiz>/.vhm-coord; nada en HOME ni fuera de
     call(t, 'codemod_run', { name: 'trim-trailing-whitespace', file: '../fuera.txt' });
     const files = snapshot(t.base);
     for (const f of files) {
-      assert.ok(f.startsWith('proj/.vhm-coord/') || f.startsWith('proj/.git/') || f === 'proj/.git', `escritura inesperada: ${f}`);
+      assert.ok(f.startsWith('proj/.boss-coord/') || f.startsWith('proj/.git/') || f === 'proj/.git', `escritura inesperada: ${f}`);
     }
     assert.deepEqual(fs.readdirSync(t.home), []);
-    assert.ok(files.some((f) => f === 'proj/.vhm-coord/memory.db'));
+    assert.ok(files.some((f) => f === 'proj/.boss-coord/memory.db'));
     const post = hook(t, 'post-edit', { tool_name: 'Write', tool_input: { file_path: path.join(t.root, 'b.js'), content: 'AKIAABCDEFGHIJKLMNOP' } });
     assert.ok(JSON.parse(post.stdout).hookSpecificOutput.additionalContext.includes('secreto'));
     const out = hook(t, 'post-edit', { tool_name: 'Write', tool_input: { file_path: path.join(t.base, 'fuera.txt'), content: 'x' } });
@@ -104,7 +104,7 @@ test('servidor MCP stdio: initialize, tools/list, tools/call; sin terminal_execu
     child.stdin.end();
     await new Promise((r) => child.on('close', r));
     const by = (id) => lines.find((l) => l.id === id);
-    assert.equal(by(1).result.serverInfo.name, 'vhm-coord');
+    assert.equal(by(1).result.serverInfo.name, 'boss-coord');
     const names = by(2).result.tools.map((x) => x.name);
     assert.ok(names.includes('memory_store') && names.includes('task_create') && names.includes('claim_acquire'));
     assert.ok(!names.some((n) => /terminal|agent_execute|shell/.test(n)));

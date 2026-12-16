@@ -38,7 +38,7 @@ function route(input) {
   if (m.tier === 1) parts.push(`codemod determinista posible: ${m.codemod.name} (dryRun por defecto)`);
   else if (a.type || m.tier === 3) parts.push(`nivel=${m.tier} ${m.kind}${m.model ? ` modelo=${m.model}` : ''}`);
   if (!parts.length) return { exit: 0 };
-  return ctxJson('UserPromptSubmit', `[vhm-coord] sugerencia (orientativa, no reemplaza el enrutado del orquestador): ${parts.join('; ')}`);
+  return ctxJson('UserPromptSubmit', `[boss-coord] sugerencia (orientativa, no reemplaza el enrutado del orquestador): ${parts.join('; ')}`);
 }
 
 function preBash(input) {
@@ -49,20 +49,20 @@ function preBash(input) {
   const why = r.findings.filter((f) => f.level !== 'warn').map((f) => `${f.code}: ${f.reason}`).join('; ');
   if (r.decision === 'block') {
     const extra = r.escalated ? ' (en modo sin confirmacion, las acciones que requieren confirmar se bloquean)' : '';
-    return { exit: 2, stderr: `vhm-coord pre-bash BLOQUEADO${extra}: ${why}. Si es intencional, que lo ejecute el usuario manualmente.` };
+    return { exit: 2, stderr: `boss-coord pre-bash BLOQUEADO${extra}: ${why}. Si es intencional, que lo ejecute el usuario manualmente.` };
   }
   const notes = r.findings.filter((f) => f.level === 'warn').map((f) => f.reason);
   if (c.enabled && typeof cmd === 'string') {
     try {
       const loop = recordCall(new JsonStore(c.root), input.session_id, callSignature('Bash', cmd));
-      if (loop.level === 'block') return { exit: 2, stderr: `vhm-coord pre-bash BLOQUEADO: bucle (${loop.count} llamadas identicas seguidas). Cambia de enfoque o pide ayuda al usuario.` };
+      if (loop.level === 'block') return { exit: 2, stderr: `boss-coord pre-bash BLOQUEADO: bucle (${loop.count} llamadas identicas seguidas). Cambia de enfoque o pide ayuda al usuario.` };
       if (loop.level === 'warn') notes.push(`posible bucle: ${loop.count} llamadas identicas seguidas (a las 5 se bloquea)`);
     } catch (e) { notes.push(`detector de bucles no disponible (${e.message})`); }
   }
   if (r.decision === 'ask') {
-    return { exit: 0, stdout: JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'ask', permissionDecisionReason: `vhm-coord: ${why}` } }) };
+    return { exit: 0, stdout: JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'ask', permissionDecisionReason: `boss-coord: ${why}` } }) };
   }
-  if (notes.length) return ctxJson('PreToolUse', `[vhm-coord] ${notes.join('; ')}`);
+  if (notes.length) return ctxJson('PreToolUse', `[boss-coord] ${notes.join('; ')}`);
   return { exit: 0 };
 }
 
@@ -93,7 +93,7 @@ function postEdit(input) {
   const written = [ti.content, ti.new_string, ...((ti.edits || []).map((e) => e && e.new_string))].filter((x) => typeof x === 'string').join('\n');
   const secrets = detectSensitive(written).filter((s) => s.kind === 'secret');
   if (secrets.length) notes.push(`posible secreto escrito en el archivo (${[...new Set(secrets.map((s) => s.id))].join(', ')}); no lo subas al repositorio`);
-  return notes.length ? ctxJson('PostToolUse', `[vhm-coord] ${notes.join('; ')}`) : { exit: 0 };
+  return notes.length ? ctxJson('PostToolUse', `[boss-coord] ${notes.join('; ')}`) : { exit: 0 };
 }
 
 function sessionRestore(input) {
@@ -109,7 +109,7 @@ function sessionRestore(input) {
   if (pending.length) lines.push(`${pending.length} tarea(s) abiertas: ${pending.slice(0, 3).map((t) => `${t.id} [${t.status}]`).join(', ')}`);
   if (claims.length) lines.push(`${claims.length} claim(s) activos`);
   if (ap.enabled) lines.push(`autopilot activo (${ap.iterations}/${ap.maxIterations})`);
-  return lines.length ? ctxJson('SessionStart', `[vhm-coord] ${lines.join('; ')}`) : { exit: 0 };
+  return lines.length ? ctxJson('SessionStart', `[boss-coord] ${lines.join('; ')}`) : { exit: 0 };
 }
 
 function sessionEnd(input) {
@@ -156,11 +156,11 @@ function runHook(name, rawInput) {
   const failClosed = name === 'pre-bash';
   let input;
   try { input = rawInput ? JSON.parse(rawInput) : {}; } catch {
-    return failClosed ? { exit: 2, stderr: 'vhm-coord pre-bash: entrada ilegible (fallo cerrado)' } : { exit: 0 };
+    return failClosed ? { exit: 2, stderr: 'boss-coord pre-bash: entrada ilegible (fallo cerrado)' } : { exit: 0 };
   }
   if (!input || typeof input !== 'object') input = {};
   try { return HANDLERS[name](input); } catch (e) {
-    return failClosed ? { exit: 2, stderr: `vhm-coord pre-bash: error interno, bloqueado por fallo cerrado (${e.message})` } : { exit: 0, stderr: `vhm-coord ${name}: ${e.message}` };
+    return failClosed ? { exit: 2, stderr: `boss-coord pre-bash: error interno, bloqueado por fallo cerrado (${e.message})` } : { exit: 0, stderr: `boss-coord ${name}: ${e.message}` };
   }
 }
 

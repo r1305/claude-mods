@@ -103,7 +103,7 @@ test('buzon: team_send con wx y team_inbox archiva por rename', () => {
     assert.equal(msgs[0].text, 'hola');
     assert.equal(msgs[1].guard.verdict === 'allow', false);
     assert.equal(team.teamInbox(t.root, { team: 't1', recipient: 'beto' }).length, 0);
-    const arch = fs.readdirSync(path.join(t.root, '.vhm-coord', 'teams', 't1', 'archive', 'beto'));
+    const arch = fs.readdirSync(path.join(t.root, '.boss-coord', 'teams', 't1', 'archive', 'beto'));
     assert.equal(arch.length, 2);
     assert.throws(() => team.teamSend(t.root, { team: '../x', from: 'a', to: 'b', text: 'x' }));
   } finally { t.clean(); }

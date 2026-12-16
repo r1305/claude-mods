@@ -105,7 +105,7 @@ function embed(root, text) {
     return { vector: known ? normalize(v) : v, mode: 'static-model', known };
   }
   const strict = (getConfig(root).embedding || {}).strict !== false;
-  if (strict) throw new EmbeddingUnavailable('no hay modelo de embeddings (modo estricto). Instala uno con: vhm-coord embed-install <archivo> --sha256 <hash>, o usa mode=keyword');
+  if (strict) throw new EmbeddingUnavailable('no hay modelo de embeddings (modo estricto). Instala uno con: boss-coord embed-install <archivo> --sha256 <hash>, o usa mode=keyword');
   return { vector: lexicalHash(text), mode: 'lexical-hash', known: null };
 }
 

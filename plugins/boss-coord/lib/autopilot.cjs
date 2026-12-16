@@ -40,7 +40,7 @@ function onStop(root, now = Date.now()) {
   if (stalled >= STALL_LIMIT) return stop(`sin progreso en ${STALL_LIMIT} iteraciones`);
   store.update('autopilot', (d) => { d.iterations += 1; d.lastSig = sig; d.stalled = stalled; });
   const list = pending.slice(0, 5).map((t) => `- ${t.id} [${t.status}] ${t.description.slice(0, 100)}`).join('\n');
-  return { decision: 'block', reason: `vhm-coord autopilot (${st.iterations + 1}/${st.maxIterations}): quedan ${pending.length} tarea(s) sin cerrar.\n${list}\nContinua con la siguiente y marca cada una con task_complete (o cancelala).` };
+  return { decision: 'block', reason: `boss-coord autopilot (${st.iterations + 1}/${st.maxIterations}): quedan ${pending.length} tarea(s) sin cerrar.\n${list}\nContinua con la siguiente y marca cada una con task_complete (o cancelala).` };
 }
 
 module.exports = { enable, disable, status, onStop, MAX_ITERATIONS, MAX_MINUTES, STALL_LIMIT };

@@ -82,7 +82,7 @@ const TOOLS = [
   ['safe_exec', 'Ejecuta un comando de la lista blanca (por defecto git de solo lectura y node --check), sin shell.', sch({ argv: A }, ['argv']), (a, c) => net.safeExec(c.root, a.argv, { allow: (c.store.read('config').exec || {}).allow })],
   ['http_fetch', 'GET/HEAD/POST saliente; solo hosts de config.http.allowHosts; bloquea IPs privadas; sin Authorization/Cookie.', sch({ url: S, method: S, headers: O, body: S }, ['url']), async (a, c) => {
     const allow = (c.store.read('config').http || {}).allowHosts;
-    if (!Array.isArray(allow) || !allow.length) throw new ValidationError('configura http.allowHosts en .vhm-coord/config.json (vacio = deshabilitado)');
+    if (!Array.isArray(allow) || !allow.length) throw new ValidationError('configura http.allowHosts en .boss-coord/config.json (vacio = deshabilitado)');
     const host = new URL(a.url).hostname.toLowerCase();
     if (!allow.map((h) => String(h).toLowerCase()).includes(host)) throw new ValidationError(`host fuera de http.allowHosts: ${host}`);
     return net.request(a.url, { method: a.method, headers: a.headers, body: a.body });
@@ -122,7 +122,7 @@ function serve(startDir) {
       const { id, method, params } = msg;
       if (id === undefined) return undefined;
       try {
-        if (method === 'initialize') return send({ jsonrpc: '2.0', id, result: { protocolVersion: (params && params.protocolVersion) || '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'vhm-coord', version: VERSION } } });
+        if (method === 'initialize') return send({ jsonrpc: '2.0', id, result: { protocolVersion: (params && params.protocolVersion) || '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'boss-coord', version: VERSION } } });
         if (method === 'ping') return send({ jsonrpc: '2.0', id, result: {} });
         if (method === 'tools/list') return send({ jsonrpc: '2.0', id, result: { tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) } });
         if (method === 'tools/call') {

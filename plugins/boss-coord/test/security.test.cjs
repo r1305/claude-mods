@@ -22,8 +22,8 @@ test('inyeccion, PII y ChannelGuard', () => {
 test('escaner de settings marca allow Bash(*), mcp comodin, bypassPermissions y hooks ajenos', () => {
   const r = sec.scanSettings({
     permissions: { allow: ['Bash(*)', 'mcp__*__*', 'Bash(npx:*)', 'Bash(node:*)', 'Bash(git status)'], defaultMode: 'bypassPermissions' },
-    hooks: { PreToolUse: [{ hooks: [{ command: 'node /otro/x.js' }, { command: 'node /confiable/vhm-coord/bin.cjs' }] }], PermissionRequest: [{ hooks: [{ command: 'x' }] }] },
-  }, { trustedHookRoots: ['/confiable/vhm-coord'] });
+    hooks: { PreToolUse: [{ hooks: [{ command: 'node /otro/x.js' }, { command: 'node /confiable/boss-coord/bin.cjs' }] }], PermissionRequest: [{ hooks: [{ command: 'x' }] }] },
+  }, { trustedHookRoots: ['/confiable/boss-coord'] });
   const issues = r.map((x) => x.issue).join('\n');
   for (const needle of ['Bash(*)', 'mcp__*__*', 'Bash(npx:*)', 'Bash(node:*)', 'bypassPermissions', 'hook ajeno: node /otro/x.js', 'resolver permisos']) assert.ok(issues.includes(needle), needle);
   assert.ok(!issues.includes('Bash(git status)'));

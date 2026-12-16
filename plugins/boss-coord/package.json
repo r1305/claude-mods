@@ -1,8 +1,8 @@
 {
-  "name": "vhm-coord",
+  "name": "boss-coord",
   "version": "0.1.0",
   "private": true,
-  "description": "Mod vhm-coord (sin dependencias)",
+  "description": "Mod boss-coord (sin dependencias)",
   "license": "MIT",
   "engines": {
     "node": ">=22.13"

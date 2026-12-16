@@ -45,7 +45,7 @@ test('modelo solo bajo comando explicito con hash fijado; umbral 0.2 filtra; RRF
     const hy = m.search({ query: 'pizza', mode: 'hybrid' });
     assert.equal(hy[0].key, 'b');
     assert.ok(Math.abs(hy[0].score - 2 / (RRF_K + 1)) < 1e-9);
-    const tamper = path.join(t.root, '.vhm-coord', 'models', 'static.json');
+    const tamper = path.join(t.root, '.boss-coord', 'models', 'static.json');
     fs.appendFileSync(tamper, ' ');
     assert.throws(() => emb.embed(t.root, 'x'), /hash del modelo/);
   } finally { m.close(); t.clean(); }

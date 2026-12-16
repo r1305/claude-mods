@@ -4,7 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { validPath, ValidationError } = require('./validate.cjs');
 
-const DATA_DIR = '.vhm-coord';
+const DATA_DIR = '.boss-coord';
 
 const SYSTEM_DIRS_POSIX = ['/bin', '/boot', '/dev', '/etc', '/lib', '/lib64', '/proc', '/root', '/sbin', '/sys', '/usr', '/var', '/opt', '/home', '/Users', '/System', '/Library', '/Applications'];
 
