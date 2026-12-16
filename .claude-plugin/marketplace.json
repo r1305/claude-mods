@@ -27,6 +27,7 @@
     },
     {
       "name": "boss-coord",
+      "version": "0.2.0",
       "source": "./plugins/boss-coord",
       "description": "Coordinacion local: hooks route/pre-bash/post-edit, memoria SQLite, tareas, agentes, claims con TTL, seguridad y servidor MCP stdio. Sin red por defecto ni telemetria."
     }
