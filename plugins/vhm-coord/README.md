@@ -1,6 +1,6 @@
 # vhm-coord
 
-Mod de coordinacion local para Claude Code. Reimplementa la logica de negocio util de ruflo v3.88.0 (MIT, ruvnet) sin sus riesgos de seguridad. Sin red, sin telemetria, sin daemon, sin dependencias: solo Node (>= 22.13, usa `node:sqlite`).
+Mod de coordinacion local para Claude Code. Reimplementa la logica de negocio util de ruflo v3.88.0 (MIT, ruvnet) sin sus riesgos de seguridad. Sin red por defecto (`http_fetch` desactivada hasta definir `config.http.allowHosts`), sin telemetria, sin daemon, sin dependencias: solo Node (>= 22.13, usa `node:sqlite`).
 
 Atribucion: la funcionalidad se reimplementa desde la especificacion, sin copiar codigo. Ver `NOTICE` (MIT, Copyright (c) 2024-2026 ruvnet).
 
@@ -39,9 +39,9 @@ Todo el estado vive en `<raiz del proyecto>/.vhm-coord/` (con un `.gitignore` in
 
 ## Instalacion
 
-Elige UNA de las dos vias (si usas ambas los hooks se ejecutan dos veces).
+Los hooks `route`, `pre-bash` y `post-edit` van SOLO en `~/.claude/settings.json`; `hooks/hooks.json` del plugin no los registra, asi habilitar el plugin no los duplica. El plugin registra solo `session-restore` (SessionStart), `session-end` (SessionEnd), `subagent-start`, `subagent-stop` y `stop`, y el servidor MCP.
 
-1. Hooks en `~/.claude/settings.json` apuntando a la ruta absoluta del script (`node "<ruta>/plugins/vhm-coord/bin/vhm-coord.cjs" <subcomando>`), sin permisos `allow` nuevos.
+1. Hooks `route`, `pre-bash`, `post-edit` en `~/.claude/settings.json` apuntando a la ruta absoluta del script (`node "<ruta>/plugins/vhm-coord/bin/vhm-coord.cjs" <subcomando>`), sin permisos `allow` nuevos.
 2. Como plugin: `--plugin-dir <ruta>/plugins/vhm-coord` (o desde el marketplace de este repositorio). `hooks/hooks.json` y `.mcp.json` usan `${CLAUDE_PLUGIN_ROOT}`; el servidor MCP solo se registra con el plugin.
 
 Desde el marketplace: `/plugin install vhm-coord --marketplace r1305/claude-mods`.

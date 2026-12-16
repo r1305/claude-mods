@@ -28,7 +28,7 @@
     {
       "name": "vhm-coord",
       "source": "./plugins/vhm-coord",
-      "description": "Coordinacion local: hooks route/pre-bash/post-edit, memoria SQLite, tareas, agentes, claims con TTL, seguridad y servidor MCP stdio. Sin red ni telemetria."
+      "description": "Coordinacion local: hooks route/pre-bash/post-edit, memoria SQLite, tareas, agentes, claims con TTL, seguridad y servidor MCP stdio. Sin red por defecto ni telemetria."
     }
   ]
 }
